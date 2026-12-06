@@ -6,14 +6,13 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import { SessionId } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { defineTool } from '@deepseek-ai/dsh-tools'
+import { defineTool } from '@deepseek-ai/dsh-tools'
 import { chromium } from 'playwright'
 import { ArtifactRegistry } from '../src/artifacts/registry.ts'
 import { buildArtifact } from '../src/artifacts/builder.ts'
 import { cardCss } from '../src/client/styles.ts'
 import { BrowserVerifier, mountBridgedPreview, verifyArtifactInBrowser } from './support/browser-verifier.ts'
-import { loadToolExecutor } from './support/tool-executor.ts'
+import { loadToolRuntime } from './support/tool-executor.ts'
 import { DesignStore } from '../src/designs/store.ts'
 import { CapabilityStore } from '../src/runtime/capabilities.ts'
 import { createHttpRuntime } from '../src/runtime/server.ts'
@@ -43,9 +42,7 @@ describe('sandboxed browser verification', () => {
 
   beforeAll(async () => {
     ctx = new Context()
-    await ctx.plugin(SystemPrompt)
-    await ctx.plugin(ToolRuntime)
-    await loadToolExecutor(ctx)
+    await loadToolRuntime(ctx)
     ctx.tools.register(defineTool({
       name: 'test_echo',
       description: 'Echo a test message.',

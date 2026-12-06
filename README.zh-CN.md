@@ -18,14 +18,16 @@ DeepSeek Harness GenUI 让 Agent 在文字不够好用时，为当前任务生�
 
 ## 安装
 
-需要 Node.js `^22.19.0 || ^24.0.0` 和受支持的 DeepSeek Harness Web profile。
+在 Harness `0.2.2-rc.5` 上，请使用 Web profile 和 **Node.js 24.9.0 或更高的 24.x 版本**。使用较早的受支持宿主时，请选择同时满足宿主要求和插件范围（`^22.19.0 || ^24.0.0`）的 Node.js 版本。
 
 ```sh
 dsh plugin --profile web add dsh-plugin-genui
 dsh --profile web
 ```
 
-v0.15.4 支持 Harness `0.2.2-rc.1`（2026-11-19 核实的 npm `latest`）、`0.2.2-rc.3`（Desktop 运行时）和 `0.2.2-rc.5`（`next`），同时保留此前验证过的宿主版本。验证范围及源码安装方法见[兼容性报告](docs/compatibility-2026-11-19.md)。支持 Inline、Canvas、全屏和 localhost；不支持 TUI/headless。本地编译器使用 WebAssembly，无需批准安装脚本；插件用户不需要安装 Chrome 或 Chromium。
+v0.15.5 支持 Harness `0.2.2-rc.1`、`0.2.2-rc.3` 和 `0.2.2-rc.5`（截至 2026-12-06，npm 的 `latest` 和 `next` 均指向此版本），同时保留此前验证过的宿主版本。验证范围及源码安装方法见[兼容性报告](docs/compatibility-2026-11-19.md)。支持 Inline、Canvas、全屏和 localhost；不支持 TUI/headless。本地编译器使用 WebAssembly，无需批准安装脚本；插件用户不需要安装 Chrome 或 Chromium。
+
+使用 Harness `0.2.3-alpha.4` 时，请选择 **Node.js 24.22.3 或更高的 24.x 版本**。
 
 ## 适用场景
 
@@ -93,7 +95,7 @@ Inline、Canvas、全屏和 localhost 是同一份任务状态的不同入口。
 
 ## DESIGN.md
 
-新版宿主打开 **设置 → 内置插件 → 生成应用的风格**（旧版为 **设置 → 插件 → 插件配置**），可以自动选择设计，使用 `material-3`、`apple-human-interface` 或 `shadcn-ui`，也可以导入自定义 `DESIGN.md`。它只控制视觉语言，不限制 React 为任务实现所需的页面结构和交互。
+0.2.2 RC 宿主打开 **设置 → 内置插件 → 生成应用的风格**（旧版为 **设置 → 插件 → 插件配置**），可以自动选择设计，使用 `material-3`、`apple-human-interface` 或 `shadcn-ui`，也可以导入自定义 `DESIGN.md`。在 `0.2.3-alpha.4` 上，入口为 **插件 → 已安装插件 → Generative UI**。它只控制视觉语言，不限制 React 为任务实现所需的页面结构和交互。
 
 ## 安全
 
@@ -113,6 +115,6 @@ pnpm test
 pnpm run package:plugin
 ```
 
-[验收场景](examples/real-user-scenarios.md) · [发布说明](docs/release-notes-v0.15.4.md) · [参与贡献](CONTRIBUTING.md) · MIT
+[验收场景](examples/real-user-scenarios.md) · [发布说明](docs/release-notes-v0.15.5.md) · [参与贡献](CONTRIBUTING.md) · MIT
 
 已收录：[dsh-market](https://dshmarket.com/p/pengyue-polaron/deepseek-harness-genui/) · [dsh.so](https://www.dsh.so/zh/artifact/deepseek-harness-genui/) · [awesome-dsh-plugin](https://awesome-dsh-plugin.com/p/pengyue-polaron/deepseek-harness-genui/) · [dsh.plus](https://www.dsh.plus/en/plugins/deepseek-harness-genui/) · [DSH Directory](https://dsh.directory/plugins/pengyue-polaron/deepseek-harness-genui)

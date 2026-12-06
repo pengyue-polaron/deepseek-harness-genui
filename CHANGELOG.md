@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.5 - 2026-12-06
+
+- Support DeepSeek Harness `0.2.3-alpha.4` alongside the previously supported RC hosts. Generated apps can call tools through the new root registry.
+- Expose design settings on the Alpha host's installed plugin page. The browser check installs the packed plugin, saves a design, and verifies it after reload.
+
 ## 0.15.4 - 2026-11-19
 
 - Give the plugin a display name, a Chinese description, and an icon in Plugin Manager and Settings. The bundle now exports `./locale/*.json` and `./icon`, with `meta.title` and `meta.description` in English and Chinese, so the row reads "生成式页面" (Generative UI) instead of the package name and shows its own artwork.

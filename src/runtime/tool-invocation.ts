@@ -8,11 +8,10 @@ import type { ToolExecutionResult } from '@deepseek-ai/dsh-tools'
  * resolves that result directly. Both generations have shipped in a released
  * plugin, so the same bundle must serve either shape.
  *
- * `setExecutor` is the runtime marker: it arrived in the same release as the
- * batch API and is absent from every earlier host, so a single feature test
- * selects the right call without probing a tool.
+ * 0.2.2 selects an executor; 0.2.3 selects a root registry instead.
  */
 interface ToolServiceLike {
+  setRoot?: unknown
   setExecutor?: unknown
   execute(input: unknown): Promise<unknown>
 }
@@ -28,8 +27,9 @@ export type ToolInvocation =
 
 /** Whether this host takes model-shaped call batches instead of one call. */
 export function toolsUseBatchApi(tools: unknown): boolean {
-  return typeof tools === 'object' && tools !== null
-    && typeof (tools as ToolServiceLike).setExecutor === 'function'
+  if (typeof tools !== 'object' || tools === null) return false
+  const service = tools as ToolServiceLike
+  return typeof service.setRoot === 'function' || typeof service.setExecutor === 'function'
 }
 
 // CallId was renamed to ToolCallId in Harness 0.1.5. Both are string brands,

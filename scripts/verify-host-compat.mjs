@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { pinnedHostOverrides } from './host-dependencies.mjs'
 
-const supportedVersions = new Set(['0.1.0-rc.7', '0.1.0-rc.8', '0.1.1-rc.1', '0.1.1-rc.2', '0.1.5-rc.3', '0.1.7-rc.1', '0.2.1-rc.2', '0.2.1-rc.3', '0.2.2-rc.1', '0.2.2-rc.3', '0.2.2-rc.5'])
+const supportedVersions = new Set(['0.1.0-rc.7', '0.1.0-rc.8', '0.1.1-rc.1', '0.1.1-rc.2', '0.1.5-rc.3', '0.1.7-rc.1', '0.2.1-rc.2', '0.2.1-rc.3', '0.2.2-rc.1', '0.2.2-rc.3', '0.2.2-rc.5', '0.2.3-alpha.4'])
 const hostVersion = process.argv[2]
 const modern = hostVersion === '0.1.5-rc.3' || hostVersion === '0.1.7-rc.1' || hostVersion?.startsWith('0.2.') === true
 if (!hostVersion || !supportedVersions.has(hostVersion)) {
@@ -33,6 +33,8 @@ const projectEntries = [
   'cordis.patch.yml',
   'docs',
   'examples',
+  'icon.svg',
+  'locale',
   'src',
   'lib',
   'tests',
@@ -75,6 +77,12 @@ try {
     // tool fixtures need the native one; earlier hosts execute inline and
     // never publish this package.
     manifest.devDependencies['@deepseek-ai/dsh-tool-executor-native'] = hostVersion
+  }
+  if (hostVersion === '0.2.3-alpha.4') {
+    manifest.devDependencies['@deepseek-ai/dsh-tool-registry-native'] = hostVersion
+    manifest.devDependencies['@deepseek-ai/dsh-session-projection'] = hostVersion
+    manifest.devDependencies['@deepseek-ai/cordis'] = '4.2.0-alpha.3'
+    manifest.dependencies['@deepseek-ai/schemastery'] = '3.20.0-alpha.3'
   }
   if (modern) {
     // Upstream packages have stable >=0.1.5 peer ranges while the tested host

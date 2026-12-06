@@ -7,8 +7,6 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import { SessionId } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
 import { apply as applyMcp } from '@deepseek-ai/dsh-mcp-client'
 import { chromium } from 'playwright'
 import { ArtifactRegistry } from '../src/artifacts/registry.ts'
@@ -16,7 +14,7 @@ import { DesignStore } from '../src/designs/store.ts'
 import { artifactSessionPrefix, CapabilityStore } from '../src/runtime/capabilities.ts'
 import { createHttpRuntime } from '../src/runtime/server.ts'
 import { ARTIFACT_RUNTIME_VERSION } from '../src/runtime/standalone.ts'
-import { loadToolExecutor } from './support/tool-executor.ts'
+import { loadToolRuntime } from './support/tool-executor.ts'
 
 describe('real MCP artifact bridge', () => {
   let ctx: Context
@@ -34,9 +32,7 @@ describe('real MCP artifact bridge', () => {
 
   beforeAll(async () => {
     ctx = new Context()
-    await ctx.plugin(SystemPrompt)
-    await ctx.plugin(ToolRuntime)
-    await loadToolExecutor(ctx)
+    await loadToolRuntime(ctx)
 
     const require = createRequire(import.meta.url)
     const packageDir = dirname(require.resolve('@modelcontextprotocol/server-everything/package.json'))

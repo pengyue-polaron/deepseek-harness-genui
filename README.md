@@ -19,14 +19,16 @@ Related research: [*EvoGenUI-Bench: Evaluating LLMs as Multi-Turn Generative UI 
 
 ## Install
 
-Requires Node.js `^22.19.0 || ^24.0.0` and a supported DeepSeek Harness Web profile.
+For Harness `0.2.2-rc.5`, use a Web profile and Node.js **24.9.0 or later in the 24.x series**. On older supported hosts, choose a Node.js version supported by both the host and the plugin (`^22.19.0 || ^24.0.0`).
 
 ```sh
 dsh plugin --profile web add dsh-plugin-genui
 dsh --profile web
 ```
 
-v0.15.4 supports Harness `0.2.2-rc.1` (npm `latest` checked on 2026-11-19), `0.2.2-rc.3` (the Desktop runtime), and `0.2.2-rc.5` (`next`), alongside the previously tested hosts. See the [compatibility report](docs/compatibility-2026-11-19.md) for validation and source-install instructions. Inline, Canvas, fullscreen, and localhost are supported. TUI/headless profiles are not supported. The local compiler uses WebAssembly and needs no install-script approval. Plugin users do not need Chrome or Chromium.
+v0.15.5 supports Harness `0.2.2-rc.1`, `0.2.2-rc.3`, and `0.2.2-rc.5` (npm `latest` and `next` as of 2026-12-06), alongside the previously tested hosts. See the [compatibility report](docs/compatibility-2026-11-19.md) for validation and source-install instructions. Inline, Canvas, fullscreen, and localhost are supported. TUI/headless profiles are not supported. The local compiler uses WebAssembly and needs no install-script approval. Plugin users do not need Chrome or Chromium.
+
+For Harness `0.2.3-alpha.4`, use Node.js **24.22.3 or later in the 24.x series**.
 
 ## Where It Helps
 
@@ -95,7 +97,7 @@ The trade-off is deliberate: generated code is more expressive than a fixed comp
 
 ## DESIGN.md
 
-Open **Settings → Built-in plugins → Generated app design** on current hosts (or **Settings → Plugins → Plugin configuration** on older hosts) to choose automatic design selection, use `material-3`, `apple-human-interface`, or `shadcn-ui`, or import a custom `DESIGN.md`. The file controls visual language, not page structure; React remains free to implement the interaction the task needs.
+Open **Settings → Built-in plugins → Generated app design** on 0.2.2 RC hosts (or **Settings → Plugins → Plugin configuration** on older hosts) to choose automatic design selection, use `material-3`, `apple-human-interface`, or `shadcn-ui`, or import a custom `DESIGN.md`. On `0.2.3-alpha.4`, open **Plugins → Installed plugins → Generative UI**. The file controls visual language, not page structure; React remains free to implement the interaction the task needs.
 
 ## Safety
 
@@ -115,6 +117,6 @@ pnpm test
 pnpm run package:plugin
 ```
 
-[Acceptance scenarios](examples/real-user-scenarios.md) · [Release notes](docs/release-notes-v0.15.4.md) · [Contributing](CONTRIBUTING.md) · MIT
+[Acceptance scenarios](examples/real-user-scenarios.md) · [Release notes](docs/release-notes-v0.15.5.md) · [Contributing](CONTRIBUTING.md) · MIT
 
 Listed on [dsh-market](https://dshmarket.com/p/pengyue-polaron/deepseek-harness-genui/) · [dsh.so](https://www.dsh.so/artifact/deepseek-harness-genui/) · [awesome-dsh-plugin](https://awesome-dsh-plugin.com/p/pengyue-polaron/deepseek-harness-genui/) · [dsh.plus](https://www.dsh.plus/en/plugins/deepseek-harness-genui/) · [DSH Directory](https://dsh.directory/plugins/pengyue-polaron/deepseek-harness-genui)

@@ -9,7 +9,7 @@ importers:
   .:
     dependencies:
       '@deepseek-ai/schemastery':
-        specifier: ^3.18.0
+        specifier: ^3.18.0 || 3.20.0-alpha.3
         version: 3.18.1
       date-fns:
         specifier: ^4.1.0

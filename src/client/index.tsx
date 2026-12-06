@@ -884,6 +884,9 @@ export function apply(ctx: ClientContext): void {
   registerGenuiTurnCard(ctx, GenuiTurnCard)
   // 0.1.7 replaces namespace cards with plugin tabs. Slot injection waits for
   // its declaration, so only the host's supported surface is mounted.
+  ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
+    name: 'plugins.bundle.config', key: 'dsh-plugin-genui', locale: NS,
+  }, DesignSettingsCard))
   ctx.slots.inject('settings.plugins.tab', () => ctx.slots.register({
     name: 'settings.plugins.tab', id: 'genui-design', order: 30,
     label: () => ctx.locale.bind(NS)('design.title'), locale: NS,

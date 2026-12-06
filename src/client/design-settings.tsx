@@ -8,6 +8,7 @@ import {
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface SlotMap {
+    'plugins.bundle.config': { kind: 'keyed'; scope: 'root'; owner: { view: 'page' | 'summary' } }
     'settings.plugins.tab': { kind: 'list'; scope: 'root'; owner: { children?: never } }
     'settings.plugin.item': { kind: 'list'; scope: 'root'; owner: { children?: never } }
   }

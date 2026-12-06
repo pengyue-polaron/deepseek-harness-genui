@@ -6,14 +6,12 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import { SessionId } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
 import { ArtifactRegistry } from '../src/artifacts/registry.ts'
 import { DesignStore } from '../src/designs/store.ts'
 import { CapabilityStore } from '../src/runtime/capabilities.ts'
 import { createHttpRuntime } from '../src/runtime/server.ts'
 import { invokeTool } from '../src/runtime/tool-invocation.ts'
-import { loadToolExecutor } from './support/tool-executor.ts'
+import { loadToolRuntime } from './support/tool-executor.ts'
 import { registerGenuiTools } from '../src/tools.ts'
 
 describe('GenUI Harness tool lifecycle', () => {
@@ -27,9 +25,7 @@ describe('GenUI Harness tool lifecycle', () => {
 
   beforeAll(async () => {
     ctx = new Context()
-    await ctx.plugin(SystemPrompt)
-    await ctx.plugin(ToolRuntime)
-    await loadToolExecutor(ctx)
+    await loadToolRuntime(ctx)
     root = await mkdtemp(join(tmpdir(), 'dsh-genui-tools-'))
     registry = new ArtifactRegistry(root, 128 * 1024)
     await registry.init()

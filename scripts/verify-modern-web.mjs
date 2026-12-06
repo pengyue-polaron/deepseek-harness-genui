@@ -44,6 +44,14 @@ async function stop(child) {
 }
 
 async function openDesignSettings() {
+  if (hostVersion === '0.2.3-alpha.4') {
+    const bundle = page.getByRole('button', { name: 'View Generative UI', exact: true })
+    if (!await bundle.isVisible() && !await page.locator('.dsh-genui-design-card').isVisible()) {
+      await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: 'Plugins', exact: true }).click()
+    }
+    if (!await page.locator('.dsh-genui-design-card').isVisible()) await bundle.click()
+    return
+  }
   if (accountMenu) {
     await page.getByRole('dialog', { name: /Get started|开始使用/ }).getByRole('button', { name: /Close|关闭/ }).click()
     await page.getByRole('button', { name: /Account menu|账户菜单/ }).click()
@@ -112,6 +120,10 @@ try {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+  if (hostVersion === '0.2.3-alpha.4') {
+    const welcome = page.getByRole('dialog', { name: /Get started|开始使用/ })
+    await page.addLocatorHandler(welcome, () => welcome.getByRole('button', { name: /Close|关闭/ }).click())
+  }
   await page.goto(address)
   // The first-run flow has no model credentials; this smoke test does not use inference.
   await page.getByRole('button', { name: /^(Continue|继续)$/ }).click()
